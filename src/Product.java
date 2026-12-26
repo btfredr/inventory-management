@@ -49,7 +49,11 @@ public class Product {
     }
 
     public void setName(String name) {
-        this.name = name;
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Product name cannot be blank");
+        } else {
+            this.name = name;
+        }
     }
 
     public String getDescription() {
@@ -57,7 +61,11 @@ public class Product {
     }
 
     public void setDescription(String description) {
-        this.description = description;
+        if (description == null || description.isBlank()) {
+            throw new IllegalArgumentException("Product description cannot be blank");
+        } else {
+            this.description = description;
+        }
     }
 
     public BigDecimal getPrice() {
@@ -65,7 +73,11 @@ public class Product {
     }
 
     public void setPrice(BigDecimal price) {
-        this.price = price;
+        if (price == null || price.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Price must be non-null and non-negative");
+        } else {
+            this.price = price;
+        }
     }
 
     public int getStockQuantity() {
@@ -77,6 +89,33 @@ public class Product {
     }
 
     public void setSku(String sku) {
-        this.sku = sku;
+        if (sku == null || sku.isBlank()) {
+            throw new IllegalArgumentException("Product sku cannot be blank");
+        } else {
+            this.sku = sku;
+        }
+    }
+
+    // Methods
+    public void addStock(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Product stock quantity cannot be negative");
+        } else {
+            this.stockQuantity += amount;
+        }
+    }
+
+    public void removeStock(int amount) {
+        if(amount <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+
+        if (amount > this.stockQuantity) {
+            throw new IllegalArgumentException("Not enough stock available");
+        } else {
+            this.stockQuantity -= amount;
+        }
+
+
     }
 }
