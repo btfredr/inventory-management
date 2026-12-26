@@ -10,6 +10,27 @@ public class Product {
 
     // Product class
     public Product(int id, String name, String description, BigDecimal price, int stockQuantity, String sku) {
+        // Validation
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Product name cannot be blank");
+        }
+
+        if (description == null || description.isBlank()) {
+            throw new IllegalArgumentException("Product description cannot be blank");
+        }
+
+        if (price == null || price.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Product price cannot be negative");
+        }
+
+        if (stockQuantity < 0) {
+            throw new IllegalArgumentException("Product stock quantity cannot be negative");
+        }
+
+        if (sku == null || sku.isBlank()) {
+            throw new IllegalArgumentException("Product sku cannot be blank");
+        }
+
         this.id = id;
         this.name = name;
         this.description = description;
